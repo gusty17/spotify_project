@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: staging_spotify_songs
+    description: "Staging model for spotify songs - cleans types and normalizes values"
+    columns:
+      - name: track_id
+        tests:
+          - not_null
+      - name: track_name
+        tests:
+          - not_null
+      - name: track_artist
+        tests:
+          - not_null
+      - name: track_popularity
+        tests:
+          - not_null
+      - name: track_album_id
+        tests:
+          - not_null
+      - name: track_album_name
+        tests:
+          - not_null
+      - name: track_album_release_date
+        tests:
+          - not_null
+      - name: playlist_name
+        tests:
+          - not_null
+      - name: playlist_id
+        tests:
+          - not_null
+      - name: playlist_genre
+        tests:
+          - accepted_values:
+              arguments:
+                values: "{{ var('playlist_genres') }}"
+      - name: playlist_subgenre
+        tests:
+          - accepted_values:
+              arguments:
+                values: "{{ var('playlist_subgenres') }}"
+      - name: danceability
+        tests:
+          - not_null
+      - name: energy
+        tests:
+          - not_null
+      - name: key
+        tests:
+          - not_null
+      - name: loudness
+        tests:
+          - not_null
+      - name: mode
+        tests:
+          - not_null
+      - name: speechiness
+        tests:
+          - not_null
+      - name: acousticness
+        tests:
+          - not_null
+      - name: instrumentalness
+        tests:
+          - not_null
+      - name: liveness
+        tests:
+          - not_null
+      - name: valence
+        tests:
+          - not_null
+      - name: tempo
+        tests:
+          - not_null
+      - name: duration_ms
+        tests:
+          - not_null
+  - name: fact_songs
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - track_id
+            - playlist_id
+    columns:
+      - name: track_id
+        tests:
+          - not_null
+      - name: playlist_id
+        tests:
+          - not_null
+      - name: artist_id
+        tests:
+          - not_null
+      - name: album_id
+        tests:
+          - not_null

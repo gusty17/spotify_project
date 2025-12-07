@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: spotify_project
+    schema: raw
+    tables:
+      - name: spotify_songs
+      - name: charts
